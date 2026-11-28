@@ -17,7 +17,7 @@
   /* Fonts. Apple devices have Avenir built in; everyone else gets
      Nunito Sans, a free near-match served from /fonts. */
   --hh-font: "Avenir", "Avenir Next", "Nunito Sans", system-ui, sans-serif;
-  --hh-weight-text: 300;  /* Avenir Light */
+  --hh-weight-text: 400;  /* Avenir Book (300 = Avenir Light) */
   --hh-weight-bold: 800;  /* Avenir Heavy: headings, buttons, bold text */
   --hh-text-size: 1.0625rem;
 
