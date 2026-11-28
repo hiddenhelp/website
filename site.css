@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Hidden Help website theme
+   --------------------------------------------------------------------------
+   THEME: change the values in this block and the whole site follows.
+   Colours are written as three numbers (red, green, blue) so Bootstrap can
+   also make see-through versions of them.
+   ========================================================================== */
+:root {
+  /* Colours */
+  --hh-primary:       0, 94, 32;     /* dark green: menu bar, buttons, links, headings */
+  --hh-primary-dark:  5, 59, 29;     /* buttons and links on hover */
+  --hh-secondary:     78, 106, 60;   /* sage green: footer */
+  --hh-tint:          238, 243, 234; /* pale green: shaded sections */
+  --hh-text:          33, 37, 41;    /* body text */
+  --hh-on-dark:       255, 255, 255; /* text on green backgrounds */
+
+  /* Fonts. Apple devices have Avenir built in; everyone else gets
+     Nunito Sans, a free near-match served from /fonts. */
+  --hh-font: "Avenir", "Avenir Next", "Nunito Sans", system-ui, sans-serif;
+  --hh-weight-text: 300;  /* Avenir Light */
+  --hh-weight-bold: 800;  /* Avenir Heavy: headings, buttons, bold text */
+  --hh-text-size: 1.0625rem;
+
+  /* Shapes */
+  --hh-radius: .5rem;     /* corners of buttons, cards, photos */
+}
+
+/* ==========================================================================
+   Below here: wiring the theme into Bootstrap. No need to edit for a
+   colour or font change.
+   ========================================================================== */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url(/fonts/nunito-sans.woff2) format("woff2-variations");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --bs-primary-rgb: var(--hh-primary);
+  --bs-primary: rgb(var(--hh-primary));
+  --bs-body-color-rgb: var(--hh-text);
+  --bs-body-color: rgb(var(--hh-text));
+  --bs-heading-color: rgb(var(--hh-primary));
+  --bs-link-color-rgb: var(--hh-primary);
+  --bs-link-hover-color-rgb: var(--hh-primary-dark);
+  --bs-body-font-family: var(--hh-font);
+  --bs-body-font-weight: var(--hh-weight-text);
+  --bs-body-font-size: var(--hh-text-size);
+  --bs-border-radius: var(--hh-radius);
+  --bs-border-radius-lg: var(--hh-radius);
+  --bs-border-radius-sm: var(--hh-radius);
+}
+
+h1, h2, h3, h4, h5, h6, b, strong, .navbar-brand,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 { font-weight: var(--hh-weight-bold); }
+.lead { font-weight: var(--hh-weight-text); }
+
+.btn { --bs-btn-font-weight: var(--hh-weight-bold); }
+.btn-primary {
+  --bs-btn-bg: rgb(var(--hh-primary)); --bs-btn-border-color: rgb(var(--hh-primary));
+  --bs-btn-hover-bg: rgb(var(--hh-primary-dark)); --bs-btn-hover-border-color: rgb(var(--hh-primary-dark));
+  --bs-btn-active-bg: rgb(var(--hh-primary-dark)); --bs-btn-active-border-color: rgb(var(--hh-primary-dark));
+}
+.btn-outline-primary {
+  --bs-btn-color: rgb(var(--hh-primary)); --bs-btn-border-color: rgb(var(--hh-primary));
+  --bs-btn-hover-bg: rgb(var(--hh-primary)); --bs-btn-hover-border-color: rgb(var(--hh-primary));
+  --bs-btn-active-bg: rgb(var(--hh-primary-dark)); --bs-btn-active-border-color: rgb(var(--hh-primary-dark));
+}
+.btn-light { --bs-btn-color: rgb(var(--hh-primary)); }
+
+/* Backgrounds: use these class names in the pages, never a colour */
+.bg-hh   { background: rgb(var(--hh-primary));   color: rgb(var(--hh-on-dark)); }
+.bg-sage { background: rgb(var(--hh-secondary)); color: rgb(var(--hh-on-dark)); }
+.bg-tint { background: rgb(var(--hh-tint)); }
+.bg-hh :is(h1, h2, h3, h4, h5, h6, a:not(.btn)),
+.bg-sage :is(h1, h2, h3, h4, h5, h6, a:not(.btn)) { color: rgb(var(--hh-on-dark)); }
+
+.navbar .nav-link { color: rgba(var(--hh-on-dark), .85); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: rgb(var(--hh-on-dark)); }
+.navbar .nav-link.active { text-decoration: underline; text-underline-offset: .4em; }
+
+.hero video { width: 100%; border-radius: var(--hh-radius); background: #000; }
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-strip img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: var(--hh-radius); }
+footer .small { opacity: .85; }
+
+/* Page title band at the top of every inner page */
+.page-head { background: rgb(var(--hh-tint)); padding: 3rem 0 2rem; }
+.page-head p { max-width: 48rem; }
+
+.profile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--hh-radius); }
+.logo-grid a, .logo-grid span { display: flex; align-items: center; justify-content: center; height: 100%;
+  background: #fff; border: 1px solid rgba(var(--hh-text), .1); border-radius: var(--hh-radius); padding: 1rem; }
+.logo-grid img { max-height: 70px; max-width: 100%; object-fit: contain; }
+.chart-frame { width: 100%; height: 560px; border: 0; }
+.columns-list { columns: 2 14rem; }
+.columns-list > li { break-inside: avoid; }
+.navbar .nav-link { white-space: nowrap; }
+@media (min-width: 1200px) { .navbar-expand-xl .navbar-nav .nav-link { padding-inline: .45rem; font-size: .95rem; } }
