@@ -104,3 +104,7 @@ footer .small { opacity: .85; }
 .route h3 { color: rgb(var(--hh-primary)); }
 .dropdown-menu { --bs-dropdown-link-active-bg: rgb(var(--hh-primary)); --bs-dropdown-link-active-color: rgb(var(--hh-on-dark)); }
 .navbar .dropdown-toggle.active { text-decoration: underline; text-underline-offset: .4em; }
+
+/* "Show the charts" folds (Our Work): native <details>, no script */
+details.more > summary { cursor: pointer; color: rgb(var(--hh-primary)); font-weight: var(--hh-weight-bold); }
+details.more > summary:hover { text-decoration: underline; }
