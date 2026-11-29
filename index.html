@@ -70,7 +70,7 @@
           </div>
         </div>
         <div class="col-lg-6">
-          <video src="img/home.mp4" controls preload="metadata" playsinline aria-label="Hidden Help video"></video>
+          <video src="img/home.mp4" poster="img/home-poster.jpg" controls preload="none" playsinline aria-label="Hidden Help video"></video>
         </div>
       </div>
     </div>
@@ -110,6 +110,38 @@
       </div>
     </div>
   </section>
+
+  <!-- Live figures from the referral database. public_*_by_month() return monthly totals only and
+       the publishable key reads nothing else (same source as the Our Work charts). Hidden unless it loads. -->
+  <section class="bg-hh py-5 text-center" id="figures" hidden>
+    <div class="container">
+      <h2 class="h4 mb-4">So far in <span data-fig="year"></span></h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col"><div class="display-4" data-fig="completed"></div><p class="mb-0">deliveries and collections completed</p></div>
+        <div class="col"><div class="display-4" data-fig="adults"></div><p class="mb-0">adults referred to us</p></div>
+        <div class="col"><div class="display-4" data-fig="children"></div><p class="mb-0">children referred to us</p></div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (async () => {
+    const key = 'sb_publishable_Tciww7ztWF4Nfqve_E_ZHg_TPlLgTlg';  // public by design
+    const get = fn => fetch('https://pokjjlvrtakarcnblljh.supabase.co/rest/v1/rpc/' + fn,
+      { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status));
+    // ponytail: calendar year, so the figures start small each January; switch to "last 12 months" if that grates.
+    const year = new Date().getFullYear().toString();
+    const sum = (rows, f) => rows.filter(r => r.month.startsWith(year)).reduce((n, r) => n + r[f], 0);
+    try {
+      const [done, household] = await Promise.all([get('public_completed_by_month'), get('public_household_by_month')]);
+      const figs = { year, completed: sum(done, 'completed'), adults: sum(household, 'adults'), children: sum(household, 'children') };
+      if (!figs.completed) return;
+      for (const el of document.querySelectorAll('[data-fig]'))
+        el.textContent = typeof figs[el.dataset.fig] === 'number' ? figs[el.dataset.fig].toLocaleString('en-GB') : figs[el.dataset.fig];
+      document.getElementById('figures').hidden = false;
+    } catch { /* leave the section hidden */ }
+  })();
+  </script>
 
   <section class="py-5">
     <div class="container">
