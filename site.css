@@ -31,7 +31,7 @@
    ========================================================================== */
 @font-face {
   font-family: "Nunito Sans";
-  src: url(/fonts/nunito-sans.woff2) format("woff2-variations");
+  src: url(fonts/nunito-sans.woff2) format("woff2-variations");
   font-weight: 200 1000;
   font-display: swap;
 }
