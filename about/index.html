@@ -14,7 +14,7 @@
 </head>
 <body>
 <!-- shared:header -->
-<nav class="navbar navbar-expand-xl navbar-dark bg-hh sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark bg-hh sticky-top">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="../">
       <img src="../img/favicon.png" alt="" width="36" height="36" class="rounded"> Hidden Help
@@ -23,19 +23,33 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto mb-2 mb-xl-0">
-        <li class="nav-item"><a class="nav-link" href="../">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="../our-work/">Our Work</a></li>
-        <li class="nav-item"><a class="nav-link active" aria-current="page" href="../about/">About Us</a></li>
-        <li class="nav-item"><a class="nav-link" href="../refer-a-client/">Refer a Client</a></li>
-        <li class="nav-item"><a class="nav-link" href="../how-to-help/">How to Help</a></li>
-        <li class="nav-item"><a class="nav-link" href="../sponsor-an-item/">Sponsor an Item</a></li>
-        <li class="nav-item"><a class="nav-link" href="../volunteer/">Volunteer</a></li>
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item active" aria-current="page" href="../about/">About Us</a></li>
+            <li><a class="dropdown-item" href="../our-work/">Our Work</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Get involved</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="../how-to-help/">How to Help</a></li>
+            <li><a class="dropdown-item" href="../volunteer/">Volunteer</a></li>
+            <li><a class="dropdown-item" href="../sponsor-an-item/">Sponsor an Item</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referrals</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="../refer-a-client/">Refer a Client</a></li>
+            <li><a class="dropdown-item" href="../referring-agencies-get-help/">Need help?</a></li>
+          </ul>
+        </li>
         <li class="nav-item"><a class="nav-link" href="../vintage-shop/">Vintage Shop</a></li>
         <li class="nav-item"><a class="nav-link" href="../contact/">Contact</a></li>
-        <li class="nav-item"><a class="nav-link" href="../referring-agencies-get-help/">Client Help</a></li>
       </ul>
-      <a class="btn btn-light btn-sm ms-xl-3" href="https://givealittle.co/c/6cf4cd00-a972-44e3-9caa-c1fda97186bf">Donate</a>
+      <a class="btn btn-light btn-sm ms-lg-3" href="https://givealittle.co/c/6cf4cd00-a972-44e3-9caa-c1fda97186bf">Donate money</a>
     </div>
   </div>
 </nav>

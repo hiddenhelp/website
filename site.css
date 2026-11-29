@@ -73,8 +73,8 @@ h1, h2, h3, h4, h5, h6, b, strong, .navbar-brand,
 .bg-hh   { background: rgb(var(--hh-primary));   color: rgb(var(--hh-on-dark)); }
 .bg-sage { background: rgb(var(--hh-secondary)); color: rgb(var(--hh-on-dark)); }
 .bg-tint { background: rgb(var(--hh-tint)); }
-.bg-hh :is(h1, h2, h3, h4, h5, h6, a:not(.btn)),
-.bg-sage :is(h1, h2, h3, h4, h5, h6, a:not(.btn)) { color: rgb(var(--hh-on-dark)); }
+.bg-hh :is(h1, h2, h3, h4, h5, h6, a:not(.btn, .dropdown-item)),
+.bg-sage :is(h1, h2, h3, h4, h5, h6, a:not(.btn, .dropdown-item)) { color: rgb(var(--hh-on-dark)); }
 
 .navbar .nav-link { color: rgba(var(--hh-on-dark), .85); }
 .navbar .nav-link:hover, .navbar .nav-link.active { color: rgb(var(--hh-on-dark)); }
@@ -97,4 +97,10 @@ footer .small { opacity: .85; }
 .columns-list { columns: 2 14rem; }
 .columns-list > li { break-inside: avoid; }
 .navbar .nav-link { white-space: nowrap; }
-@media (min-width: 1200px) { .navbar-expand-xl .navbar-nav .nav-link { padding-inline: .45rem; font-size: .95rem; } }
+
+/* Home page "I want to give / I'm a support worker / I need help" cards: the whole card is the link */
+.route { color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.route:hover, .route:focus-visible { transform: translateY(-2px); box-shadow: var(--bs-box-shadow) !important; }
+.route h3 { color: rgb(var(--hh-primary)); }
+.dropdown-menu { --bs-dropdown-link-active-bg: rgb(var(--hh-primary)); --bs-dropdown-link-active-color: rgb(var(--hh-on-dark)); }
+.navbar .dropdown-toggle.active { text-decoration: underline; text-underline-offset: .4em; }

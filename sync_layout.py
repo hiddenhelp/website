@@ -21,9 +21,20 @@ def rebase(block):
     return LOCAL.sub(lambda m: f'{m.group(1)}../{m.group(2)}"', block)
 
 
+TOGGLE = 'class="nav-link dropdown-toggle'
+DROPDOWN = '<li class="nav-item dropdown">'
+
+
 def mark_current(header, href):
-    header = header.replace(ACTIVE, '"')
-    return header.replace(f'class="nav-link" href="{href}"', f'class="nav-link{ACTIVE} href="{href}"', 1)
+    header = header.replace(ACTIVE, '"').replace(TOGGLE + ' active"', TOGGLE + '"')
+    for cls in ("nav-link", "dropdown-item"):
+        header = header.replace(f'class="{cls}" href="{href}"', f'class="{cls}{ACTIVE} href="{href}"', 1)
+    # Light up the dropdown that holds the current page, so the bar shows where you are.
+    parts = header.split(DROPDOWN)
+    for i, part in enumerate(parts[1:], 1):
+        if ACTIVE in part.split("</ul>")[0]:
+            parts[i] = part.replace(TOGGLE + '"', TOGGLE + ' active"', 1)
+    return DROPDOWN.join(parts)
 
 
 def sync(page_text, shared, href):
@@ -55,6 +66,13 @@ def selftest():
     assert out.startswith("x<!-- shared:header -->") and out.endswith("<!-- /shared:header -->y"), out
     assert 'class="nav-link" href="../"' in out, out
     assert f'class="nav-link{ACTIVE} href="../about/"' in out, out
+    menu = ('<!-- shared:header --><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">A</a>'
+            '<ul><li><a class="dropdown-item" href="about/">U</a></li></ul></li>'
+            '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">B</a>'
+            '<ul><li><a class="dropdown-item" href="volunteer/">V</a></li></ul></li><!-- /shared:header -->')
+    out2 = sync(page, {"header": menu}, "../volunteer/")
+    assert f'class="dropdown-item{ACTIVE} href="../volunteer/"' in out2, out2
+    assert out2.count("dropdown-toggle active") == 1 and out2.index("dropdown-toggle active") > out2.index(">A<"), out2
     assert 'src="../img/x.png"' in out and 'href="https://e.org/"' in out and 'href="mailto:a@b"' in out, out
 
 
