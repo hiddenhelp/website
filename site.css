@@ -15,8 +15,8 @@
   --hh-on-dark:       255, 255, 255; /* text on green backgrounds */
 
   /* Fonts. Apple devices have Avenir built in; everyone else gets
-     Nunito Sans, a free near-match served from /fonts. */
-  --hh-font: "Avenir", "Avenir Next", "Nunito Sans", system-ui, sans-serif;
+     Figtree, a free near-match (OFL) served from jsDelivr like Bootstrap. */
+  --hh-font: "Avenir", "Avenir Next", "Figtree", system-ui, sans-serif;
   --hh-weight-text: 400;  /* Avenir Book (300 = Avenir Light) */
   --hh-weight-bold: 800;  /* Avenir Heavy: headings, buttons, bold text */
   --hh-text-size: 1.0625rem;
@@ -30,9 +30,9 @@
    colour or font change.
    ========================================================================== */
 @font-face {
-  font-family: "Nunito Sans";
-  src: url(fonts/nunito-sans.woff2) format("woff2-variations");
-  font-weight: 200 1000;
+  font-family: "Figtree";  /* variable, Latin only: covers English, £ and the dashes */
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5.3.0/files/figtree-latin-wght-normal.woff2) format("woff2-variations");
+  font-weight: 300 900;
   font-display: swap;
 }
 
